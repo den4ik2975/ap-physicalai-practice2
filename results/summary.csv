@@ -1,0 +1,6 @@
+run,checkpoint,iterations,num_envs,box_target,robot_target_qpos,mean_reward,seconds,delivered,lifted,command,delta_reward,delta_delivered
+baseline,model_1000.pt,1001,512,8.0,0.3,678.01,1695,0,0,python3 -u train.py --exp_name baseline --device cuda:0 --num_envs 512 --max_iters 1001 --seed 1,0.0,0
+scale_500,model_499.pt,500,512,8.0,0.3,569.61,919,0,0,python3 -u train.py --exp_name scale_500 --device cuda:0 --num_envs 512 --max_iters 500 --seed 1,-108.4,0
+box_target_40,model_1000.pt,1001,512,40.0,0.3,770.15,1733,0,0,python3 -u train.py --exp_name box_target_40 --device cuda:0 --num_envs 512 --max_iters 1001 --seed 1 --box_target 40,92.14,0
+qpos_30,model_1000.pt,1001,512,8.0,30.0,4519.41,1431,0,0,python3 -u train.py --exp_name qpos_30 --device cuda:0 --num_envs 512 --max_iters 1001 --seed 1 --robot_target_qpos 30,3841.4,0
+box_target_4,model_1000.pt,1001,512,4.0,0.3,643.36,1657,0,0,python3 -u train.py --exp_name box_target_4 --device cuda:0 --num_envs 512 --max_iters 1001 --seed 1 --box_target 4,-34.65,0

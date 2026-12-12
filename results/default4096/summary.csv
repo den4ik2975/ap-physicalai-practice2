@@ -1,0 +1,6 @@
+run,checkpoint,iterations,num_envs,box_target,robot_target_qpos,mean_reward,seconds,eval_reward,delivered,lifted,change,command,median_distance_cm,delta_reward,delta_delivered
+baseline,model_1000.pt,1001,4096,8.0,0.3,1414.14,7773,1513.59,10,10,-,python3 -u train.py --exp_name default4096/baseline,0.65,0.0,0
+scale_500,model_499.pt,500,4096,8.0,0.3,1163.0,1837,1336.25,7,10,-,python3 -u train.py --exp_name default4096/scale_500 --max_iters 500,3.29,-251.14,-3
+box_target_40,model_1000.pt,1001,4096,40.0,0.3,1062.88,3530,691.89,0,0,env_cfg.reward_config.scales.box_target = 40.0,python3 -u train.py --exp_name default4096/box_target_40 --box_target 40,38.52,-351.26,-10
+qpos_30,model_1000.pt,1001,4096,8.0,30.0,4542.06,2887,106.83,0,0,env_cfg.reward_config.scales.robot_target_qpos = 30.0,python3 -u train.py --exp_name default4096/qpos_30 --robot_target_qpos 30,38.52,3127.92,-10
+box_target_4,model_1000.pt,1001,4096,4.0,0.3,959.24,3533,1479.19,10,10,env_cfg.reward_config.scales.box_target = 4.0,python3 -u train.py --exp_name default4096/box_target_4 --box_target 4,0.84,-454.9,0
